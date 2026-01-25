@@ -1,0 +1,13 @@
+<%= link_to request_path(request), 
+    data: { 
+      turbo_frame: "review_panel",
+      controller: "highlight",
+      action: "click->highlight#activate"
+    }, 
+    class: "request-card", 
+    id: "request_#{request.id}" do %>
+  <h3 class="request-card__title"><%= request.title %></h3>
+  <span class="request-card__status request-card__status--<%= request.status.parameterize %>">
+    <%= request.status %>
+  </span>
+<% end %>

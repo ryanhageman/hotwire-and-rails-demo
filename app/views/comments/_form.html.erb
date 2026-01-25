@@ -1,0 +1,4 @@
+<%= form_with model: [request, Comment.new], id: "new_comment", data: { turbo_frame: "_top" } do |f| %>
+  <%= f.text_area :body, placeholder: "Add a comment...", class: "panel__comment-input" %>
+  <%= f.submit "Post Comment", class: "panel__button panel__button--secondary" %>
+<% end %>
