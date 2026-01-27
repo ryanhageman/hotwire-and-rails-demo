@@ -15,7 +15,9 @@ class RequestsController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.replace("review_panel", template: "requests/show"),
-          turbo_stream.replace("request_#{@request.id}", partial: "requests/request", locals: {request: @request})
+          turbo_stream.replace("request_#{@request.id}",
+                                partial: "requests/request",
+                                locals: {request: @request})
         ]
       end
     end

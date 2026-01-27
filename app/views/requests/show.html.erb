@@ -1,6 +1,6 @@
 <%= turbo_frame_tag "review_panel" do %>
   <%= turbo_stream_from @request %>
-  
+
   <div class="panel" data-controller="panel">
     <div class="panel__header">
       <h2 class="panel__title"><%= @request.title %></h2>
@@ -14,10 +14,10 @@
       <div class="panel__section">
         <h3 class="panel__section-title">Status</h3>
         <%= form_with model: @request, data: { turbo_frame: "review_panel" } do |f| %>
-          <%= f.select :status, 
-              ["Pending Review", "Awaiting Documentation", "Approved - Standby for Launch Window", 
+          <%= f.select :status,
+              ["Pending Review", "Awaiting Documentation", "Approved - Standby for Launch Window",
                "Denied - Restricted Zone", "Quarantine Hold", "Expired - Resubmit"],
-              {}, 
+              {},
               class: "panel__status-select" %>
           <%= f.submit "Update Status", class: "panel__button" %>
         <% end %>
